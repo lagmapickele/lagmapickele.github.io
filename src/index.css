@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0D1219;
+    color: #F3EFE6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes tileDrop {
+  0% {
+    transform: translateY(-22px) scale(0.92);
+    opacity: 0.4;
+  }
+  70% {
+    transform: translateY(2px) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tilePopOut {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.18);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes specialForge {
+  0% {
+    transform: scale(0.5) rotate(-12deg);
+    opacity: 0.5;
+  }
+  65% {
+    transform: scale(1.14) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes boardShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4px, 2px, 0); }
+  40% { transform: translate3d(4px, -2px, 0); }
+  60% { transform: translate3d(-2px, -2px, 0); }
+  80% { transform: translate3d(2px, 1px, 0); }
+}
+
+@keyframes floatScore {
+  0% {
+    transform: translateY(4px) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(-4px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-34px) scale(0.98);
+    opacity: 0;
+  }
+}
+
+@keyframes hintPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.95);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.45);
+  }
+}
+
+.animate-tile-drop {
+  animation: tileDrop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tile-pop {
+  animation: tilePopOut 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-special-forge {
+  animation: specialForge 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-board-shake {
+  animation: boardShake 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-float-score {
+  animation: floatScore 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hint-pulse {
+  animation: hintPulse 900ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-drop,
+  .animate-tile-pop,
+  .animate-special-forge,
+  .animate-board-shake,
+  .animate-float-score,
+  .animate-hint-pulse {
+    animation: none !important;
+  }
+}

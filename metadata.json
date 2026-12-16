@@ -1,0 +1,6 @@
+{
+  "name": "Sunstone — Casual Puzzle Game Design & Demo",
+  "description": "An original Casual/Puzzle game (Sunstone) with a full Game Design presentation deck, F2P economy & KPI simulator, editable Excel-style balancing sheet, visual level editor, and playable demo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
