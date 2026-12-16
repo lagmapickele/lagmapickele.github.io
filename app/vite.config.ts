@@ -7,15 +7,18 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const adsenseClient = (env.VITE_ADSENSE_CLIENT || process.env.VITE_ADSENSE_CLIENT || '').trim();
+  const adsenseClient = (
+    env.VITE_ADSENSE_CLIENT ||
+    process.env.VITE_ADSENSE_CLIENT ||
+    'ca-pub-6233509558495839'
+  ).trim();
   const hasValidAdSense = /^ca-pub-\d{10,20}$/.test(adsenseClient);
 
   return {
     plugins: [
       react(),
       tailwindcss(),
-      // Injects Google AdSense verification meta + script directly into static index.html <head>
-      // and writes dist/ads.txt automatically when VITE_ADSENSE_CLIENT is configured at build time.
+      // Injects Google AdSense verification meta + script into index.html and writes dist/ads.txt.
       {
         name: 'adsense-static-verification',
         transformIndexHtml(html) {

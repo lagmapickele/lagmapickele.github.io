@@ -35,7 +35,7 @@ Or use **Save to GitHub** directly from the Google AI Studio toolbar.
    - Build command: `npm run build`
    - Output directory: `dist`
 3. **Activate Live Google AdSense**:
-   - Update `public/ads.txt` with your real `pub-XXXXXXXXXXXXXXXX` Publisher ID.
+   - The Google AdSense Publisher ID and matching `ads.txt` entry are configured for this site.
    - Set these environment variables in your host (or paste them inside **Balance & Ads → Web Ads**):
      - `VITE_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX`
      - `VITE_ADSENSE_SLOT_BANNER=<leaderboard-slot-id>`
