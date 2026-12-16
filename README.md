@@ -2,6 +2,8 @@
 
 **Play the live site:** https://lagmapickele.github.io/
 
+The app source and build configuration live in `app/`. The repository root contains the compiled site so GitHub Pages can serve it directly from the `main` branch.
+
 Sunstone is an installable Progressive Web App (PWA) casual cluster-puzzle game featuring 108 progressive levels across 11 themed chapters, Win Streak bonuses, Daily Quests, a Lucky Wheel, LiveOps events, a built-in Game Design pitch deck, live balancing tools, and production-ready Web AdSpace monetization.
 
 ## Features
@@ -28,9 +30,7 @@ Or use **Save to GitHub** directly from the Google AI Studio toolbar.
 
 ## Open-Access Deployment & Google AdSense Setup
 
-1. **GitHub Pages** deploys automatically from `main` via `.github/workflows/deploy-pages.yml`:
-   - Build command: `bun run build`
-   - Output directory: `dist`
+1. **GitHub Pages** serves the compiled site from the repository root. The workflow at `.github/workflows/deploy-pages.yml` also builds and deploys changes from `app/`.
 2. **Other hosting** (Vercel, Netlify, or Cloudflare Pages):
    - Build command: `npm run build`
    - Output directory: `dist`
@@ -44,7 +44,8 @@ Or use **Save to GitHub** directly from the Google AI Studio toolbar.
 ## Local Development
 
 ```bash
-npm install
-npm run dev
-npm run build
+cd app
+bun install
+bun run dev
+bun run build
 ```

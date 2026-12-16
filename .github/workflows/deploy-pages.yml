@@ -27,9 +27,11 @@ jobs:
           bun-version: latest
 
       - name: Install dependencies
+        working-directory: ./app
         run: bun install --frozen-lockfile
 
       - name: Build PWA
+        working-directory: ./app
         env:
           VITE_ADSENSE_CLIENT: ${{ vars.VITE_ADSENSE_CLIENT }}
           VITE_ADSENSE_SLOT_BANNER: ${{ vars.VITE_ADSENSE_SLOT_BANNER }}
@@ -39,7 +41,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./app/dist
 
   deploy:
     environment:
